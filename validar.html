@@ -39,7 +39,9 @@
 <header>
   <h1>Validación de reporte · HG Asfáltica DGST</h1>
   <p>Dirección General de Servicios Técnicos, SICT. Esta página comprueba, contra el servicio de la
-     DGST, que el reporte fue emitido por la herramienta y que su contenido no fue alterado.</p>
+     DGST, que los datos del código QR (resumen del cálculo, folio y fecha de emisión) fueron emitidos por la
+     herramienta y no han sido modificados. Compare esos datos con el documento impreso: la validación cubre
+     los datos del QR, no el archivo PDF.</p>
 </header>
 <main>
   <div id="veredicto" class="veredicto duda">
@@ -115,7 +117,7 @@
     + fila("Nivel de ajuste", pl.niv)
     + fila("∑L (×10⁶)", pl.L)
     + fila("TDPA · velocidad", (pl.tdpa !== "" && pl.tdpa != null) ? (pl.tdpa + (pl.vel ? " · " + pl.vel + " km/h" : "")) : "")
-    + fila("Carriles por sentido (SC)", pl.sc)
+    + fila("Sentido del aforo (SC)", pl.sc)
     + (d.esp ? fila("Espesor · ancho · largo", d.esp + " cm · " + d.anc + " m · " + d.lar + " m") : "")
     + (d.tonM ? fila("Mezcla asfáltica", d.tonM + " t") : "")
     + (d.tonCA ? fila("Cemento asfáltico", d.tonCA + " t") : "")
@@ -149,14 +151,15 @@
     .then(function (j) {
       clearTimeout(reloj);
       if (j.valido) {
-        veredicto("ok", "✔", "Reporte válido", j.mensaje ||
-          "Reporte emitido por la DGST; los datos no fueron alterados.");
+        veredicto("ok", "✔", "Sello válido: datos emitidos por la DGST", j.mensaje ||
+          "El sello corresponde: los datos mostrados son los que emitió el servicio con este folio.");
         $("nota-sello").textContent =
-          "El sello se recalculó en el servicio de la DGST con su llave privada y coincide. "
-          + "Compruebe además que los datos de arriba sean los mismos que aparecen impresos en la hoja.";
+          "El sello se recalculó en el servicio de la DGST con su llave privada y coincide con los datos del QR. "
+          + "Compruebe que los datos de arriba sean los mismos que aparecen impresos en la hoja: la validación "
+          + "no verifica el archivo PDF en sí, sino los datos emitidos.";
       } else {
         veredicto("mal", "✖", "El sello no coincide", j.mensaje ||
-          "El reporte no fue emitido por la DGST o su contenido fue alterado.");
+          "Estos datos no fueron emitidos por la DGST con este folio, o fueron modificados.");
         $("nota-sello").textContent =
           "No utilice este documento como respaldo técnico. Si lo recibió de un tercero, "
           + "solicite que lo emitan de nuevo desde hgasfaltica.com.";
