@@ -2531,8 +2531,8 @@ footer.sitio .actualizado{display:block;margin-top:10px;font-size:10.5px;color:#
   });
   $("btn-volver") && $("btn-volver").addEventListener("click", () => mostrarModulo("captura"));
   $("btn-pdf2") && $("btn-pdf2").addEventListener("click", generarPDF);
-  $("btn-manual") && $("btn-manual").addEventListener("click", function () { window.open("/Manual_Usuario_HG_Asfaltica_DGST.pdf", "_blank", "noopener"); });
-  $("btn-criterios") && $("btn-criterios").addEventListener("click", function () { window.open("/Criterios_HG_Asfaltica_DGST.pdf", "_blank", "noopener"); });
+  $("btn-manual") && $("btn-manual").addEventListener("click", function () { window.open("Manual_Usuario_HG_Asfaltica_DGST.pdf", "_blank", "noopener"); });
+  $("btn-criterios") && $("btn-criterios").addEventListener("click", function () { window.open("Criterios_HG_Asfaltica_DGST.pdf", "_blank", "noopener"); });
   $("btn-videos") && $("btn-videos").addEventListener("click", function () { window.open("videos.html", "_blank", "noopener"); });
   window.AppPG = { pdf: generarPDF, analizar: analizarTodo };
   // Tooltips propios para los iconos de ayuda (ⓘ): hover y clic (táctil)
