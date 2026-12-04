@@ -512,7 +512,7 @@ footer.sitio .actualizado{display:block;margin-top:10px;font-size:10.5px;color:#
     el −16 cubre el desempeño requerido a bajas temperaturas en el sitio en estudio.
     Ejes equivalentes por el método del Instituto de Ingeniería UNAM (factores de daño superficial a 6.0 kg/cm²; camión, eje estándar 5.8). Clima: estaciones del SMN con 20 años o más.
     Herramienta de referencia; el criterio del proyectista prevalece.
-    <span class="actualizado" id="hga-actualizado">Última actualización: 3 de diciembre de 2026, versión 26.50.1</span>
+    <span class="actualizado" id="hga-actualizado">Última actualización: 4 de diciembre de 2026, versión 26.50.2</span>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -2348,13 +2348,14 @@ footer.sitio .actualizado{display:block;margin-top:10px;font-size:10.5px;color:#
         fm = [["Espesor de película efectiva, mín.", "9 um"], ["Escurrimiento, máx.", "0.3 %"], ["Vacíos de aire (VMC) @ 100 giros", "13 - 25 %"], ["Vacíos en el pétreo (VMP), mín.", "20 %"], ["TSR (daño por humedad), mín.", "80 %"]];
       } else if (met === "Desempeño") {
         const tierD = Lm <= 1e7 ? 1 : (Lm <= 3e7 ? 2 : 3);
-        const rango = tierD === 1 ? "L <= 10^7" : (tierD === 2 ? "10^7 < L <= 3x10^7" : "L > 3x10^7");
-        const nini = tierD === 3 ? "89" : "90.5";
+        const rango = tierD === 1 ? (Lm <= 1e6 ? "L <= 10^7" : "10^6 < L <= 10^7") : (tierD === 2 ? "10^7 < L <= 3x10^7" : "L > 3x10^7");
+        const nini = tierD >= 2 ? "89" : "90.5";
         const vfa = tierD === 1 ? "65 - 78 %" : "65 - 75 %";
-        const pas = tierD === 3 ? "20 000" : "15 000";
+        const pas = tierD >= 2 ? "20 000" : "15 000";
         tituloM = "densa por DESEMPEÑO, M·MMP·4·05·046 (Tabla 3, " + rango + ")";
         fm = [["Compactación (% Gmm)", "Nini <= " + nini + ", Ndis <= 96, Nmax <= 98"], ["Vacíos de aire (VMC) @ Ndis", "4 +/- 1 %"], ["VFA (vacíos llenos de CA)", vfa], ["Relación filler / CA", "0.6 - 1.2"], ["TSR (daño por humedad), mín.", "80 %"], ["Rodera Hamburgo, máx.", "10 mm a " + pas + " pasadas"]];
-        if (tierD === 3) { fm.push(["Módulo dinámico E* (20 C, 10 Hz), mín.", "5 000 MPa"]); fm.push(["Módulo de rigidez a fatiga", "por proyecto (AASHTO T 321)"]); }
+        if (tierD >= 2) fm.push(["Módulo dinámico E* (20 C, 10 Hz), mín.", "5 000 MPa"]);
+        if (tierD === 3) fm.push(["Módulo de rigidez a fatiga", "por proyecto (AASHTO T 321)"]);
       } else {
         const mLow = Lm <= 1e6;
         const rango = mLow ? "L <= 10^6" : "10^6 < L <= 10^7";
@@ -2607,5 +2608,5 @@ footer.sitio .actualizado{display:block;margin-top:10px;font-size:10.5px;color:#
     document.body.insertBefore(b, document.body.firstChild);
   })();
 </script>
-<!-- HGA build v50.1 -->
+<!-- HGA build v50.2 -->
 </html>
